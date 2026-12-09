@@ -33,7 +33,7 @@ const CreatePostItems = () => {
     } else {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/postitems`,
+          `/api/postitems`,
           {
             method: "POST",
             headers: {
@@ -174,4 +174,11 @@ const CreatePostItems = () => {
     </main>
   );
 };
-export default CreatePostItems;
+export async function getServerSideProps({ req, res }) {
+  const { requireAdmin } = require("../../../config/admin");
+  return { props: { authorised: requireAdmin(req, res) } };
+}
+
+export default function EditorPage({ authorised }) {
+  return authorised ? <CreatePostItems /> : <main>Administrator access required.</main>;
+}

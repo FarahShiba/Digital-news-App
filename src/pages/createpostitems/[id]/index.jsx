@@ -27,7 +27,7 @@ const EditPostItem = () => {
   // };
 
   const getSinglePostData = useCallback(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/postitems/${id}`)
+    fetch(`/api/postitems/${id}`)
       .then((res) => res.json())
       .then((data) => setText(data.data))
       .catch((e) => console.log(e.message));
@@ -58,7 +58,7 @@ const EditPostItem = () => {
     } else {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/api/postitems/${id}`,
+          `/api/postitems/${id}`,
           {
             method: "PUT",
             headers: {
@@ -198,4 +198,11 @@ const EditPostItem = () => {
     </main>
   );
 };
-export default EditPostItem;
+export async function getServerSideProps({ req, res }) {
+  const { requireAdmin } = require("../../../../config/admin");
+  return { props: { authorised: requireAdmin(req, res) } };
+}
+
+export default function EditorPage({ authorised }) {
+  return authorised ? <EditPostItem /> : <main>Administrator access required.</main>;
+}

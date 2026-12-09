@@ -16,7 +16,7 @@ export default function Posts() {
   const fetchItems = async () => {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/postitems`
+        `${process.env.NEXT_PUBLIC_API_URL || ""}/api/postitems`
       );
       const data = await response.json();
       const filteredData = data.data.filter(
@@ -33,7 +33,7 @@ export default function Posts() {
   const getSinglePostData = async (id) => {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/postitems/${id}`
+        `${process.env.NEXT_PUBLIC_API_URL || ""}/api/postitems/${id}`
       );
       const data = await response.json();
       setSelectedItem(data.data);
