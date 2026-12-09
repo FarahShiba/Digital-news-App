@@ -6,7 +6,6 @@ require("dotenv").config({ path: ".env.local" });
 const dev = process.env.NODE_ENV !== "production";
 const app = next({ dev });
 const handle = app.getRequestHandler();
-console.log(process.env.MONGO_URL);
 const MONGO_URL = process.env.MONGO_URL;
 
 if (!MONGO_URL) {

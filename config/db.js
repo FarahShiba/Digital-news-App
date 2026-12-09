@@ -1,11 +1,7 @@
 const mongoose = require("mongoose");
 
-const MONGO_URL =
-  "mongodb+srv://tambunanfarahshiba:fgMEvxKXZyzELAVX@courses.dbex1kq.mongodb.net/digital-news";
-
-if (!MONGO_URL) {
-  throw new Error("MONGO_URL is not defined");
-}
+// The database address is kept in .env.local, not in the code.
+const MONGO_URL = process.env.MONGO_URL;
 
 let cached = global.mongoose;
 
@@ -14,6 +10,10 @@ if (!cached) {
 }
 
 async function dbConnect() {
+  if (!MONGO_URL) {
+    throw new Error("MONGO_URL is not defined");
+  }
+
   if (cached.connection) {
     return cached.connection;
   }
